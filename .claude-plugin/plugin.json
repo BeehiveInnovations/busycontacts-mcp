@@ -1,0 +1,22 @@
+{
+  "name": "busycontacts",
+  "displayName": "BusyContacts",
+  "version": "1.0.0",
+  "description": "Search, organize, and update your contacts, tags, and address books in BusyContacts.",
+  "author": {
+    "name": "Beehive Innovations",
+    "url": "https://www.busymac.com/about/"
+  },
+  "homepage": "https://www.busymac.com/busycontacts/",
+  "repository": "https://github.com/BeehiveInnovations/busycontacts-mcp",
+  "keywords": [
+    "busycontacts",
+    "contacts",
+    "address books",
+    "tags"
+  ],
+  "icon": "./assets/busycontacts-icon.png",
+  "documentationUrl": "https://www.busymac.com/docs/busycontacts/mcp/",
+  "supportUrl": "https://www.busymac.com/docs/",
+  "privacyPolicyUrl": "https://www.busymac.com/privacy"
+}

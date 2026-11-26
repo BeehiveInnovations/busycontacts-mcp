@@ -1,0 +1,4125 @@
+{
+  "tools": [
+    {
+      "commandName": "listAddressBooks",
+      "toolName": "list_address_books",
+      "title": "List BusyContacts Address Books",
+      "description": "List eligible address books and their account and write-access records. Unchecked books remain eligible; excluded sources do not.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "accountID",
+          "key": "accountID",
+          "acceptedKeys": [],
+          "description": "Restrict to one eligible account.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "writableOnly",
+          "key": "writableOnly",
+          "acceptedKeys": [],
+          "description": "Require child-write access.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "offset",
+          "key": "offset",
+          "acceptedKeys": [],
+          "description": "Common pagination, max 500.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Common pagination, max 500.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "listTags",
+      "toolName": "list_tags",
+      "title": "List BusyContacts Tags",
+      "description": "List tags and distinct eligible physical-card member counts. Local or both scope requires includePrivate:true.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "addressBookIDs",
+          "key": "addressBookIDs",
+          "acceptedKeys": [],
+          "description": "Count only these books.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "scope",
+          "key": "scope",
+          "acceptedKeys": [],
+          "description": "Storage whose tag memberships to list.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "global",
+              "local",
+              "both"
+            ],
+            "default": "global"
+          },
+          "transport": null
+        },
+        {
+          "name": "includePrivate",
+          "key": "includePrivate",
+          "acceptedKeys": [],
+          "description": "Required for local/both scope.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "offset",
+          "key": "offset",
+          "acceptedKeys": [],
+          "description": "Common pagination.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Common pagination.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "listSmartFilters",
+      "toolName": "list_smart_filters",
+      "title": "List BusyContacts Smart Filters",
+      "description": "List saved smart filters without activating them or returning archived predicates.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "offset",
+          "key": "offset",
+          "acceptedKeys": [],
+          "description": "Common pagination.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Common pagination.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "searchContacts",
+      "toolName": "search_contacts",
+      "title": "Search BusyContacts Contacts",
+      "description": "Search eligible contacts. Default results merge accessible linked cards. includeAllCards:true returns physical cards. Private notes and tags are excluded unless includePrivate:true. Filters combine with AND; pagination follows sorting and merging.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "key": "text",
+          "acceptedKeys": [],
+          "description": "Existing normalized free-text AND/prefix semantics.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookIDs",
+          "key": "addressBookIDs",
+          "acceptedKeys": [],
+          "description": "Exact book restriction.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "smartFilterID",
+          "key": "smartFilterID",
+          "acceptedKeys": [],
+          "description": "Saved query; combine with other filters using AND.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "tagsAny",
+          "key": "tagsAny",
+          "acceptedKeys": [],
+          "description": "Any intersection / contains all / exact effective tag set.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "tagsAll",
+          "key": "tagsAll",
+          "acceptedKeys": [],
+          "description": "Any intersection / contains all / exact effective tag set.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "tagsExactly",
+          "key": "tagsExactly",
+          "acceptedKeys": [],
+          "description": "Any intersection / contains all / exact effective tag set.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "tagScope",
+          "key": "tagScope",
+          "acceptedKeys": [],
+          "description": "Local/both requires includePrivate.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "global",
+              "local",
+              "both"
+            ],
+            "default": "global"
+          },
+          "transport": null
+        },
+        {
+          "name": "company",
+          "key": "company",
+          "acceptedKeys": [],
+          "description": "Exact comparisons described below.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "email",
+          "key": "email",
+          "acceptedKeys": [],
+          "description": "Exact comparisons described below.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "phone",
+          "key": "phone",
+          "acceptedKeys": [],
+          "description": "Exact comparisons described below.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "phoneCountry",
+          "key": "phoneCountry",
+          "acceptedKeys": [],
+          "description": "Region for interpreting the query phone.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "hasFields",
+          "key": "hasFields",
+          "acceptedKeys": [],
+          "description": "All requested presence / absence tests must pass.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "phone",
+                "email",
+                "url",
+                "address",
+                "date",
+                "related_name",
+                "social_profile",
+                "instant_message",
+                "custom"
+              ]
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "lacksFields",
+          "key": "lacksFields",
+          "acceptedKeys": [],
+          "description": "All requested presence / absence tests must pass.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "phone",
+                "email",
+                "url",
+                "address",
+                "date",
+                "related_name",
+                "social_profile",
+                "instant_message",
+                "custom"
+              ]
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "birthdayStart",
+          "key": "birthdayStart",
+          "acceptedKeys": [],
+          "description": "Both required together; recurring occurrence window.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2026-09-05"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "birthdayEnd",
+          "key": "birthdayEnd",
+          "acceptedKeys": [],
+          "description": "Both required together; recurring occurrence window.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2026-09-05"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "createdSince",
+          "key": "createdSince",
+          "acceptedKeys": [],
+          "description": "Inclusive lower bounds on model timestamps. Accepts ISO 8601 text or an AppleScript date.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time",
+            "examples": [
+              "2026-09-05T09:00:00Z"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "modifiedSince",
+          "key": "modifiedSince",
+          "acceptedKeys": [],
+          "description": "Inclusive lower bounds on model timestamps. Accepts ISO 8601 text or an AppleScript date.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time",
+            "examples": [
+              "2026-09-05T09:00:00Z"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "sort",
+          "key": "sort",
+          "acceptedKeys": [],
+          "description": "Null values last; ID is the final ascending tie-break.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "display_name",
+              "first_name",
+              "last_name",
+              "company",
+              "created_at",
+              "modified_at"
+            ],
+            "default": "display_name"
+          },
+          "transport": null
+        },
+        {
+          "name": "descending",
+          "key": "descending",
+          "acceptedKeys": [],
+          "description": "Reverse primary sort, not ID tie-break.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "offset",
+          "key": "offset",
+          "acceptedKeys": [],
+          "description": "Apply after all matching, collapse, and sorting.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Apply after all matching, collapse, and sorting.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        },
+        {
+          "name": "includeAllCards",
+          "key": "includeAllCards",
+          "acceptedKeys": [],
+          "description": "Physical rows / private stores.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "includePrivate",
+          "key": "includePrivate",
+          "acceptedKeys": [],
+          "description": "Physical rows / private stores.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "timeZone",
+          "key": "timeZone",
+          "acceptedKeys": [],
+          "description": "Calendar-day filter calculations.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "examples": [
+              "Europe/London"
+            ]
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "getContact",
+      "toolName": "get_contact",
+      "title": "Get BusyContacts Contact",
+      "description": "Get the accessible linked set anchored by a physical contactID, or the unambiguous Me card using me. includeAllCards adds physicalCards. Refresh field IDs before retrying a stale field edit.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Resolve one physical anchor.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "includeAllCards",
+          "key": "includeAllCards",
+          "acceptedKeys": [],
+          "description": "Add full physical members / include private stores.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "includePrivate",
+          "key": "includePrivate",
+          "acceptedKeys": [],
+          "description": "Add full physical members / include private stores.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "selectedContacts",
+      "toolName": "selected_contacts",
+      "title": "Get Selected BusyContacts Contacts",
+      "description": "Read the main window selection without creating or activating a window. A headless app returns an empty page.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "includeAllCards",
+          "key": "includeAllCards",
+          "acceptedKeys": [],
+          "description": "Expand selection to physical rows / private projection.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "includePrivate",
+          "key": "includePrivate",
+          "acceptedKeys": [],
+          "description": "Expand selection to physical rows / private projection.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "offset",
+          "key": "offset",
+          "acceptedKeys": [],
+          "description": "Page the captured selection, max 500.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Page the captured selection, max 500.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "listUpcomingDates",
+      "toolName": "list_upcoming_dates",
+      "title": "List BusyContacts Upcoming Dates",
+      "description": "List recurring birthdays, anniversaries and other contact dates in a Gregorian day range, inclusive start and exclusive end.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "start",
+          "key": "start",
+          "acceptedKeys": [],
+          "description": "End exclusive; max 366 days.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2026-09-05"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "end",
+          "key": "end",
+          "acceptedKeys": [],
+          "description": "End exclusive; max 366 days.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2026-09-05"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "kinds",
+          "key": "kinds",
+          "acceptedKeys": [],
+          "description": "Other includes custom dates, excluding death unless explicitly represented as custom.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "birthday",
+                "anniversary",
+                "other"
+              ]
+            },
+            "default": [
+              "birthday",
+              "anniversary"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookIDs",
+          "key": "addressBookIDs",
+          "acceptedKeys": [],
+          "description": "Query restriction.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "timeZone",
+          "key": "timeZone",
+          "acceptedKeys": [],
+          "description": "Gregorian calendar context.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "examples": [
+              "Europe/London"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "offset",
+          "key": "offset",
+          "acceptedKeys": [],
+          "description": "Page occurrences after date/name/ID ordering.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Page occurrences after date/name/ID ordering.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "queryActivity",
+      "toolName": "query_activity",
+      "title": "Query BusyContacts Contact Activity",
+      "description": "Read enabled mail and calendar metadata for one contact. Reports per-source availability. Never launches BusyCal; no message bodies or sending actions. Timestamps require a zone.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Accessible merged contact anchor.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "kinds",
+          "key": "kinds",
+          "acceptedKeys": [],
+          "description": "Independent source availability.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "mail",
+                "calendar"
+              ]
+            },
+            "default": [
+              "mail",
+              "calendar"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "start",
+          "key": "start",
+          "acceptedKeys": [],
+          "description": "End exclusive; max 366 days. Accepts ISO 8601 text or an AppleScript date.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time",
+            "examples": [
+              "2026-09-05T09:00:00Z"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "end",
+          "key": "end",
+          "acceptedKeys": [],
+          "description": "End exclusive; max 366 days. Accepts ISO 8601 text or an AppleScript date.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time",
+            "examples": [
+              "2026-09-05T09:00:00Z"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Global merged maximum, 1–500.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "exportContacts",
+      "toolName": "export_contacts",
+      "title": "Export BusyContacts Contacts",
+      "description": "Export exactly one selector as vCard 3.0: contactIDs, addressBookID or a global tag. Maximum 500 cards and 4 MiB total output. When includePhotos:true, inline PNG photos retain full detail if the export fits, otherwise scale down proportionally to fit the remaining budget without modifying stored attachments. Private and local-only data are omitted. outputFile must be an accessible absolute path; overwrite is explicit.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "contactIDs"
+            ]
+          },
+          {
+            "required": [
+              "addressBookID"
+            ]
+          },
+          {
+            "required": [
+              "tag"
+            ]
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "contactIDs",
+          "key": "contactIDs",
+          "acceptedKeys": [],
+          "description": "Exactly one; tag means global membership.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 500
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookID",
+          "key": "addressBookID",
+          "acceptedKeys": [],
+          "description": "Exactly one; tag means global membership.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "tag",
+          "key": "tag",
+          "acceptedKeys": [],
+          "description": "Exactly one; tag means global membership.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "mergeLinked",
+          "key": "mergeLinked",
+          "acceptedKeys": [],
+          "description": "Export each selected physical card unless requested otherwise.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "includeNotes",
+          "key": "includeNotes",
+          "acceptedKeys": [],
+          "description": "Global notes and inline image attachments only.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": true
+          },
+          "transport": null
+        },
+        {
+          "name": "includePhotos",
+          "key": "includePhotos",
+          "acceptedKeys": [],
+          "description": "Global notes and inline image attachments only.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "outputFile",
+          "key": "outputFile",
+          "acceptedKeys": [],
+          "description": "Caller-selected destination.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^/",
+            "examples": [
+              "/Users/example/Documents/contact.vcf"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "overwrite",
+          "key": "overwrite",
+          "acceptedKeys": [],
+          "description": "Permit replacing an existing destination file.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "getContactPhoto",
+      "toolName": "get_contact_photo",
+      "title": "Get BusyContacts Contact Photo",
+      "description": "Read the selected primary photo or company logo as PNG without modifying the stored attachment. Retains full resolution when it fits; larger images are proportionally downsampled to a PNG at most 4 MiB and 40 megapixels, preserving orientation and transparency. Returns inline data or writes outputFile, with explicit overwrite.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Merged read anchor.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "outputFile",
+          "key": "outputFile",
+          "acceptedKeys": [],
+          "description": "Caller-selected destination.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^/",
+            "examples": [
+              "/Users/example/Documents/contact.vcf"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "overwrite",
+          "key": "overwrite",
+          "acceptedKeys": [],
+          "description": "Permit destination replacement.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "compareAddressBooks",
+      "toolName": "compare_address_books",
+      "title": "Compare BusyContacts Address Books",
+      "description": "Compare eligible physical cards across two address books using linked identity or exact normalized email coverage. Does not use fuzzy names or edit either book.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "sourceAddressBookID",
+          "key": "sourceAddressBookID",
+          "acceptedKeys": [],
+          "description": "Distinct eligible books A and B.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "targetAddressBookID",
+          "key": "targetAddressBookID",
+          "acceptedKeys": [],
+          "description": "Distinct eligible books A and B.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "matchBy",
+          "key": "matchBy",
+          "acceptedKeys": [],
+          "description": "Existing link membership or exact normalized email intersection.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "linked",
+              "linked_or_email"
+            ],
+            "default": "linked_or_email"
+          },
+          "transport": null
+        },
+        {
+          "name": "offset",
+          "key": "offset",
+          "acceptedKeys": [],
+          "description": "Page unmatched physical cards from A.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Page unmatched physical cards from A.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "listContacts",
+      "toolName": "list_contacts",
+      "title": "List BusyContacts Contacts",
+      "description": "Enumerate eligible physical cards by default. view:merged collapses accessible linked sets. Offset pagination sees current saved state and provides no snapshot across calls.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "view",
+          "key": "view",
+          "acceptedKeys": [],
+          "description": "One matching physical card per record; merged explicitly groups eligible linked members.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "physical",
+              "merged"
+            ],
+            "default": "physical"
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookIDs",
+          "key": "addressBookIDs",
+          "acceptedKeys": [],
+          "description": "Exact book restriction.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "smartFilterID",
+          "key": "smartFilterID",
+          "acceptedKeys": [],
+          "description": "Saved query; combine with other filters using AND.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "tagsAny",
+          "key": "tagsAny",
+          "acceptedKeys": [],
+          "description": "R4's exact set semantics, including empty arrays.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "tagsAll",
+          "key": "tagsAll",
+          "acceptedKeys": [],
+          "description": "R4's exact set semantics, including empty arrays.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "tagsExactly",
+          "key": "tagsExactly",
+          "acceptedKeys": [],
+          "description": "R4's exact set semantics, including empty arrays.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "tagScope",
+          "key": "tagScope",
+          "acceptedKeys": [],
+          "description": "Local/both requires includePrivate.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "global",
+              "local",
+              "both"
+            ],
+            "default": "global"
+          },
+          "transport": null
+        },
+        {
+          "name": "company",
+          "key": "company",
+          "acceptedKeys": [],
+          "description": "R4's exact comparisons and phone normalization.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "email",
+          "key": "email",
+          "acceptedKeys": [],
+          "description": "R4's exact comparisons and phone normalization.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "phone",
+          "key": "phone",
+          "acceptedKeys": [],
+          "description": "R4's exact comparisons and phone normalization.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "phoneCountry",
+          "key": "phoneCountry",
+          "acceptedKeys": [],
+          "description": "Region for interpreting the query phone.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "transport": null
+        },
+        {
+          "name": "hasFields",
+          "key": "hasFields",
+          "acceptedKeys": [],
+          "description": "All requested presence / absence tests must pass.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "phone",
+                "email",
+                "url",
+                "address",
+                "date",
+                "related_name",
+                "social_profile",
+                "instant_message",
+                "custom"
+              ]
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "lacksFields",
+          "key": "lacksFields",
+          "acceptedKeys": [],
+          "description": "All requested presence / absence tests must pass.",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "phone",
+                "email",
+                "url",
+                "address",
+                "date",
+                "related_name",
+                "social_profile",
+                "instant_message",
+                "custom"
+              ]
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "birthdayStart",
+          "key": "birthdayStart",
+          "acceptedKeys": [],
+          "description": "Both required together; recurring occurrence window.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2026-09-05"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "birthdayEnd",
+          "key": "birthdayEnd",
+          "acceptedKeys": [],
+          "description": "Both required together; recurring occurrence window.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2026-09-05"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "createdSince",
+          "key": "createdSince",
+          "acceptedKeys": [],
+          "description": "Inclusive lower bounds on model timestamps. Accepts ISO 8601 text or an AppleScript date.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time",
+            "examples": [
+              "2026-09-05T09:00:00Z"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "modifiedSince",
+          "key": "modifiedSince",
+          "acceptedKeys": [],
+          "description": "Inclusive lower bounds on model timestamps. Accepts ISO 8601 text or an AppleScript date.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time",
+            "examples": [
+              "2026-09-05T09:00:00Z"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "sort",
+          "key": "sort",
+          "acceptedKeys": [],
+          "description": "Null values last; ID is the final ascending tie-break.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "display_name",
+              "first_name",
+              "last_name",
+              "company",
+              "created_at",
+              "modified_at"
+            ],
+            "default": "display_name"
+          },
+          "transport": null
+        },
+        {
+          "name": "descending",
+          "key": "descending",
+          "acceptedKeys": [],
+          "description": "Reverse primary sort, not ID tie-break.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "offset",
+          "key": "offset",
+          "acceptedKeys": [],
+          "description": "Common pagination after complete matching and ordering.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "transport": null
+        },
+        {
+          "name": "limit",
+          "key": "limit",
+          "acceptedKeys": [],
+          "description": "Common pagination after complete matching and ordering.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "transport": null
+        },
+        {
+          "name": "includePrivate",
+          "key": "includePrivate",
+          "acceptedKeys": [],
+          "description": "Private projection and match opt-in.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "timeZone",
+          "key": "timeZone",
+          "acceptedKeys": [],
+          "description": "Calendar-day filter calculations.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "examples": [
+              "Europe/London"
+            ]
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "openContact",
+      "toolName": "open_contact",
+      "title": "Open BusyContacts Contact",
+      "description": "Reveal the exact physical contact in the main window or a floating panel. This navigation command may create and activate UI.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Exact physical card to reveal.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "floating",
+          "key": "floating",
+          "acceptedKeys": [],
+          "description": "Open a floating Info window.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "showSmartFilter",
+      "toolName": "show_smart_filter",
+      "title": "Show BusyContacts Smart Filter",
+      "description": "Activate one saved smart filter in the main window. This navigation command may create and activate UI.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "smartFilterID",
+          "key": "smartFilterID",
+          "acceptedKeys": [],
+          "description": "Exact saved filter to activate.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "createContact",
+      "toolName": "create_contact",
+      "title": "Create BusyContacts Contact",
+      "description": "Create one person or company in an explicit writable address book. Supply a meaningful name, company, field or photo. Notes and tags alone do not make a valid card. Do not retry after transport loss without inspecting saved records.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "addressBookID",
+          "key": "addressBookID",
+          "acceptedKeys": [],
+          "description": "Explicit writable destination.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "contact",
+          "key": "contact",
+          "acceptedKeys": [],
+          "description": "Section 4 allowlist.",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "firstName": {
+                "type": "string"
+              },
+              "middleName": {
+                "type": "string"
+              },
+              "lastName": {
+                "type": "string"
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "suffix": {
+                "type": "string"
+              },
+              "phoneticFirstName": {
+                "type": "string"
+              },
+              "phoneticMiddleName": {
+                "type": "string"
+              },
+              "phoneticLastName": {
+                "type": "string"
+              },
+              "maidenName": {
+                "type": "string"
+              },
+              "nickname": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "department": {
+                "type": "string"
+              },
+              "office": {
+                "type": "string"
+              },
+              "jobTitle": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string",
+                "maxLength": 1048576
+              },
+              "privateNotes": {
+                "type": "string",
+                "maxLength": 1048576
+              },
+              "birthday": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "year": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "month": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  },
+                  "day": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 31
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "examples": [
+                  {
+                    "year": null,
+                    "month": 12,
+                    "day": 10
+                  }
+                ]
+              },
+              "photoPath": {
+                "type": "string",
+                "pattern": "^/",
+                "examples": [
+                  "/Users/example/Documents/contact.vcf"
+                ]
+              },
+              "contactType": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "company"
+                ],
+                "default": "person"
+              },
+              "nameOrder": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "first_last",
+                  "last_first"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "privateTags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "phone",
+                            "email",
+                            "url"
+                          ]
+                        },
+                        "value": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labelType": {
+                          "type": "string"
+                        },
+                        "preference": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "value"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "custom"
+                          ]
+                        },
+                        "value": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labelType": {
+                          "type": "string"
+                        },
+                        "preference": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "value",
+                        "label"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "address"
+                          ]
+                        },
+                        "value": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "street": {
+                              "type": "string"
+                            },
+                            "city": {
+                              "type": "string"
+                            },
+                            "region": {
+                              "type": "string"
+                            },
+                            "postalCode": {
+                              "type": "string"
+                            },
+                            "country": {
+                              "type": "string"
+                            },
+                            "countryCode": {
+                              "type": "string"
+                            }
+                          },
+                          "minProperties": 1
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labelType": {
+                          "type": "string"
+                        },
+                        "preference": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "value"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "date"
+                          ]
+                        },
+                        "value": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "year": {
+                              "oneOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9999
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "month": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12
+                            },
+                            "day": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 31
+                            }
+                          },
+                          "required": [
+                            "year",
+                            "month",
+                            "day"
+                          ],
+                          "examples": [
+                            {
+                              "year": null,
+                              "month": 12,
+                              "day": 10
+                            }
+                          ]
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labelType": {
+                          "type": "string"
+                        },
+                        "preference": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "value"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "related_name"
+                          ]
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "contactID": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "contactID"
+                              ]
+                            }
+                          ]
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labelType": {
+                          "type": "string"
+                        },
+                        "preference": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "value"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "social_profile"
+                          ]
+                        },
+                        "value": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "service": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "username": {
+                              "type": "string"
+                            },
+                            "displayName": {
+                              "type": "string"
+                            },
+                            "userID": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "service",
+                            "url"
+                          ]
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labelType": {
+                          "type": "string"
+                        },
+                        "preference": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "value"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "instant_message"
+                          ]
+                        },
+                        "value": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "service": {
+                              "type": "string"
+                            },
+                            "username": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "service",
+                            "username"
+                          ]
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labelType": {
+                          "type": "string"
+                        },
+                        "preference": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "value"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "minProperties": 1,
+            "examples": [
+              {
+                "firstName": "Ada",
+                "lastName": "Lovelace",
+                "fields": [
+                  {
+                    "kind": "email",
+                    "label": "work",
+                    "value": "ada@example.com"
+                  }
+                ]
+              }
+            ]
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "createContactFromText",
+      "toolName": "create_contact_from_text",
+      "title": "Create BusyContacts Contact from Text",
+      "description": "Parse Quick Entry text and create a contact, using an explicit destination or the eligible default book. Input is limited to 64 KiB UTF-8. Do not retry a possibly completed create.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "key": "text",
+          "acceptedKeys": [],
+          "description": "Nonempty Quick Entry text, max 64 KiB UTF-8.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookID",
+          "key": "addressBookID",
+          "acceptedKeys": [],
+          "description": "Explicit argument always wins.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "parseContactText",
+      "toolName": "parse_contact_text",
+      "title": "Parse BusyContacts Contact Text",
+      "description": "Preview Quick Entry parsing and provider warnings without creating a contact. Input is limited to 64 KiB UTF-8.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "key": "text",
+          "acceptedKeys": [],
+          "description": "Same input as C2.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookID",
+          "key": "addressBookID",
+          "acceptedKeys": [],
+          "description": "Resolve labels/provider validation for that destination.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "importContacts",
+      "toolName": "import_contacts",
+      "title": "Import BusyContacts Contacts",
+      "description": "Import vcardText or inputFile into an explicit book, at most 500 cards and 4 MiB. Removes prior Last Import markers and may replace local tags during group handling. Do not automatically retry after response loss.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "vcardText"
+            ]
+          },
+          {
+            "required": [
+              "inputFile"
+            ]
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "vcardText",
+          "key": "vcardText",
+          "acceptedKeys": [],
+          "description": "Exactly one UTF-8 vCard input.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "maxLength": 4194304
+          },
+          "transport": null
+        },
+        {
+          "name": "inputFile",
+          "key": "inputFile",
+          "acceptedKeys": [],
+          "description": "Exactly one UTF-8 vCard input.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^/",
+            "examples": [
+              "/Users/example/Documents/contact.vcf"
+            ]
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookID",
+          "key": "addressBookID",
+          "acceptedKeys": [],
+          "description": "Explicit writable destination.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "updateContact",
+      "toolName": "update_contact",
+      "title": "Update BusyContacts Contact",
+      "description": "Patch the exact physical card. Omitted keys preserve current values; null clears nullable scalars. Repeated fields and tags use dedicated commands. photoPath:null clears only the current primary image, so repeated calls can have further effects.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Exact physical card.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "changes",
+          "key": "changes",
+          "acceptedKeys": [],
+          "description": "At least one allowlisted key.",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "firstName": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "middleName": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lastName": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "prefix": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "suffix": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "phoneticFirstName": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "phoneticMiddleName": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "phoneticLastName": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maidenName": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "nickname": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "company": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "department": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "office": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "jobTitle": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "notes": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 1048576
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "privateNotes": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 1048576
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "birthday": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "year": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9999
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "month": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      "day": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ],
+                    "examples": [
+                      {
+                        "year": null,
+                        "month": 12,
+                        "day": 10
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "photoPath": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^/",
+                    "examples": [
+                      "/Users/example/Documents/contact.vcf"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "contactType": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "company"
+                ]
+              },
+              "nameOrder": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "first_last",
+                  "last_first"
+                ]
+              }
+            },
+            "minProperties": 1,
+            "examples": [
+              {
+                "jobTitle": "Engineer"
+              },
+              {
+                "notes": null
+              }
+            ]
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "addContactField",
+      "toolName": "add_contact_field",
+      "title": "Add BusyContacts Contact Field",
+      "description": "Add one field to an exact physical card and return its field ID. The provider allocates omitted labels; explicit labels remain exact. No automatic retry after transport loss.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Exact physical parent.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "field",
+          "key": "field",
+          "acceptedKeys": [],
+          "description": "One typed labeled value.",
+          "required": true,
+          "schema": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "phone",
+                      "email",
+                      "url"
+                    ]
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "labelType": {
+                    "type": "string"
+                  },
+                  "preference": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "kind",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "custom"
+                    ]
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "labelType": {
+                    "type": "string"
+                  },
+                  "preference": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "kind",
+                  "value",
+                  "label"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "address"
+                    ]
+                  },
+                  "value": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "street": {
+                        "type": "string"
+                      },
+                      "city": {
+                        "type": "string"
+                      },
+                      "region": {
+                        "type": "string"
+                      },
+                      "postalCode": {
+                        "type": "string"
+                      },
+                      "country": {
+                        "type": "string"
+                      },
+                      "countryCode": {
+                        "type": "string"
+                      }
+                    },
+                    "minProperties": 1
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "labelType": {
+                    "type": "string"
+                  },
+                  "preference": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "kind",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "date"
+                    ]
+                  },
+                  "value": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "year": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9999
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "month": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      "day": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ],
+                    "examples": [
+                      {
+                        "year": null,
+                        "month": 12,
+                        "day": 10
+                      }
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "labelType": {
+                    "type": "string"
+                  },
+                  "preference": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "kind",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "related_name"
+                    ]
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "contactID": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "contactID"
+                        ]
+                      }
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "labelType": {
+                    "type": "string"
+                  },
+                  "preference": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "kind",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "social_profile"
+                    ]
+                  },
+                  "value": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "service": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "username": {
+                        "type": "string"
+                      },
+                      "displayName": {
+                        "type": "string"
+                      },
+                      "userID": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "service",
+                      "url"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "labelType": {
+                    "type": "string"
+                  },
+                  "preference": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "kind",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "instant_message"
+                    ]
+                  },
+                  "value": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "service": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "service",
+                      "username"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "labelType": {
+                    "type": "string"
+                  },
+                  "preference": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "kind",
+                  "value"
+                ]
+              }
+            ]
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "updateContactField",
+      "toolName": "update_contact_field",
+      "title": "Update BusyContacts Contact Field",
+      "description": "Patch one current field identified by contactID and fieldID. Preserve omitted components, type, order and row identity. Structured value components accept null to clear; stale rows return fieldNotFound.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": true,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Field must belong to that physical card.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "fieldID",
+          "key": "fieldID",
+          "acceptedKeys": [],
+          "description": "Field must belong to that physical card.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "changes",
+          "key": "changes",
+          "acceptedKeys": [],
+          "description": "At least one of value, label, labelType, preference.",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "labelType": {
+                "type": "string"
+              },
+              "preference": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "year": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9999
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "month": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      "day": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ],
+                    "examples": [
+                      {
+                        "year": null,
+                        "month": 12,
+                        "day": 10
+                      }
+                    ]
+                  },
+                  {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "contactID": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "contactID"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "street": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "city": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "region": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "postalCode": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "country": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "countryCode": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "service": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "username": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "displayName": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "userID": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "minProperties": 1
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "removeContactField",
+      "toolName": "remove_contact_field",
+      "title": "Remove BusyContacts Contact Field",
+      "description": "Remove exactly the selected physical field row. A missing or stale field returns fieldNotFound; refetch instead of selecting another row by its former value.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": true,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "One exact row under one exact parent.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "fieldID",
+          "key": "fieldID",
+          "acceptedKeys": [],
+          "description": "One exact row under one exact parent.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "appendNote",
+      "toolName": "append_note",
+      "title": "Append BusyContacts Contact Note",
+      "description": "Append plain text to the selected physical card, with an optional date and private storage. Input is at most 1 MiB UTF-8. Do not retry automatically after response loss.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Exact physical parent.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "text",
+          "key": "text",
+          "acceptedKeys": [],
+          "description": "Nonempty plain text to append.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "maxLength": 1048576
+          },
+          "transport": null
+        },
+        {
+          "name": "dated",
+          "key": "dated",
+          "acceptedKeys": [],
+          "description": "Add a date header / write My Notes.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        },
+        {
+          "name": "private",
+          "key": "private",
+          "acceptedKeys": [],
+          "description": "Add a date header / write My Notes.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "addTags",
+      "toolName": "add_tags",
+      "title": "Add BusyContacts Tags",
+      "description": "Add normalized, case-sensitive tag values to 1–100 physical cards. scope:global requires global write access; local uses My Tags; best chooses global when writable, otherwise local, for each card. The default global scope rejects read-only cards.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactIDs",
+          "key": "contactIDs",
+          "acceptedKeys": [],
+          "description": "1–100 explicit physical cards.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "transport": null
+        },
+        {
+          "name": "tags",
+          "key": "tags",
+          "acceptedKeys": [],
+          "description": "Nonempty tag names.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "scope",
+          "key": "scope",
+          "acceptedKeys": [],
+          "description": "Global writes contact tags; local explicitly writes My Tags. Explicit best chooses global if writable, otherwise local.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "global",
+              "local",
+              "best"
+            ],
+            "default": "global"
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "removeTags",
+      "toolName": "remove_tags",
+      "title": "Remove BusyContacts Tags",
+      "description": "Remove exact tag values from 1–100 physical cards. scope:global requires global write access; local uses My Tags; best chooses global when writable, otherwise local, and removes only from that store. Missing memberships are unchanged. The default global scope rejects read-only cards.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": true,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactIDs",
+          "key": "contactIDs",
+          "acceptedKeys": [],
+          "description": "1–100 physical cards.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "transport": null
+        },
+        {
+          "name": "tags",
+          "key": "tags",
+          "acceptedKeys": [],
+          "description": "Names to remove exactly.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transport": null
+        },
+        {
+          "name": "scope",
+          "key": "scope",
+          "acceptedKeys": [],
+          "description": "Same explicit storage choice as add.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "global",
+              "local",
+              "best"
+            ],
+            "default": "global"
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "moveContacts",
+      "toolName": "move_contacts",
+      "title": "Move BusyContacts Contacts",
+      "description": "Move 1–100 exact physical cards to a writable address book. Return destination IDs and explicit idTransitions. Old IDs are not silently followed.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactIDs",
+          "key": "contactIDs",
+          "acceptedKeys": [],
+          "description": "1–100 physical cards.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookID",
+          "key": "addressBookID",
+          "acceptedKeys": [],
+          "description": "Destination book.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "setContactPhoto",
+      "toolName": "set_contact_photo",
+      "title": "Set BusyContacts Contact Photo",
+      "description": "Set the primary image from an accessible local file path, or clear the current primary with null. Large source images are proportionally downsampled to a PNG at most 4 MiB and 40 megapixels while preserving orientation and transparency; the source file is not modified. A company logo takes priority over photo; repeating a clear can remove the next image.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Exact physical card.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "inputFile",
+          "key": "inputFile",
+          "acceptedKeys": [],
+          "description": "Valid image file; null removes the displayed primary photo/logo. Use missing value to clear the primary image.",
+          "required": true,
+          "schema": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^/",
+                "examples": [
+                  "/Users/example/Documents/contact.vcf"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "duplicateContact",
+      "toolName": "duplicate_contact",
+      "title": "Duplicate BusyContacts Contact",
+      "description": "Duplicate one physical card into the supplied book or its current book and return the new ID. Do not retry automatically after transport loss.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactID",
+          "key": "contactID",
+          "acceptedKeys": [],
+          "description": "Exact physical source.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        },
+        {
+          "name": "addressBookID",
+          "key": "addressBookID",
+          "acceptedKeys": [],
+          "description": "Must be writable and eligible.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "linkContacts",
+      "toolName": "link_contacts",
+      "title": "Link BusyContacts Contacts",
+      "description": "Link the supplied physical cards and their existing eligible peers. Excluded peers reject the command instead of being silently omitted.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactIDs",
+          "key": "contactIDs",
+          "acceptedKeys": [],
+          "description": "At least two distinct physical anchors.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "unlinkContacts",
+      "toolName": "unlink_contacts",
+      "title": "Unlink BusyContacts Contacts",
+      "description": "Remove local link relationships for the explicit cards, optionally expanding linked cards. All affected peers must be eligible.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": true,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactIDs",
+          "key": "contactIDs",
+          "acceptedKeys": [],
+          "description": "Physical members to detach.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "transport": null
+        },
+        {
+          "name": "includeLinkedCards",
+          "key": "includeLinkedCards",
+          "acceptedKeys": [],
+          "description": "Detach every member of each selected linked set.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "mergeContacts",
+      "toolName": "merge_contacts",
+      "title": "Merge BusyContacts Contacts",
+      "description": "Merge explicit physical contributors, optionally including linked cards. Returns survivors, deletions and known ID transitions. Inspect records after transport loss before attempting another merge.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactIDs",
+          "key": "contactIDs",
+          "acceptedKeys": [],
+          "description": "Physical contributors.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "transport": null
+        },
+        {
+          "name": "includeLinkedCards",
+          "key": "includeLinkedCards",
+          "acceptedKeys": [],
+          "description": "Expand record contributors to their linked sets.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "updateContacts",
+      "toolName": "update_contacts",
+      "title": "Update Multiple BusyContacts Contacts",
+      "description": "Apply 1–100 distinct physical-card patches in one admitted batch. Any validation failure rejects the batch. cardResults preserves input order. Primary-only photo clearing makes repeated batches non-idempotent.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "updates",
+          "key": "updates",
+          "acceptedKeys": [],
+          "description": "1–100 distinct physical cards, each with a nonempty patch; request order is preserved.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "contactID": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "changes": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "firstName": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "middleName": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lastName": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "prefix": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "suffix": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "phoneticFirstName": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "phoneticMiddleName": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "phoneticLastName": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "maidenName": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "nickname": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "company": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "department": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "office": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "jobTitle": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "notes": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 1048576
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "privateNotes": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 1048576
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "birthday": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "year": {
+                              "oneOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9999
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "month": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12
+                            },
+                            "day": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 31
+                            }
+                          },
+                          "required": [
+                            "year",
+                            "month",
+                            "day"
+                          ],
+                          "examples": [
+                            {
+                              "year": null,
+                              "month": 12,
+                              "day": 10
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "photoPath": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^/",
+                          "examples": [
+                            "/Users/example/Documents/contact.vcf"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactType": {
+                      "type": "string",
+                      "enum": [
+                        "person",
+                        "company"
+                      ]
+                    },
+                    "nameOrder": {
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "first_last",
+                        "last_first"
+                      ]
+                    }
+                  },
+                  "minProperties": 1,
+                  "examples": [
+                    {
+                      "jobTitle": "Engineer"
+                    },
+                    {
+                      "notes": null
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "contactID",
+                "changes"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "examples": [
+              [
+                {
+                  "contactID": "bcc1.…",
+                  "changes": {
+                    "jobTitle": "Engineer"
+                  }
+                }
+              ]
+            ]
+          },
+          "transport": null
+        }
+      ]
+    },
+    {
+      "commandName": "deleteContacts",
+      "toolName": "delete_contacts",
+      "title": "Delete BusyContacts Contacts",
+      "description": "Delete exactly 1–100 supplied physical cards, optionally expanding eligible linked cards. Tags are removed through remove_tags. Returns deletedCardIDs and the saved local outcome.",
+      "resultDescription": "A camelCase record inside structuredContent.result; failures use structuredContent.error and isError:true. Large replies may reference structuredContent in text content to avoid duplicating payloads. Mutations report savedLocally only after local save and publication.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": true,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "inputSchemaConstraints": {
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "contactIDs",
+          "key": "contactIDs",
+          "acceptedKeys": [],
+          "description": "1–100 physical targets.",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "transport": null
+        },
+        {
+          "name": "includeLinkedCards",
+          "key": "includeLinkedCards",
+          "acceptedKeys": [],
+          "description": "Expand to all members of the selected linked sets.",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "transport": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "busycontacts": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/server/BusyContactsMCPBridge"
+    }
+  }
+}
